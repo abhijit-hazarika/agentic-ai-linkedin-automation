@@ -1,0 +1,128 @@
+﻿{
+    "updatedAt":  "2026-12-03T22:01:49.104Z",
+    "createdAt":  "2026-12-03T21:54:20.621Z",
+    "name":  "My workflow",
+    "description":  null,
+    "active":  false,
+    "isArchived":  false,
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "rule":  {
+                                                      "interval":  [
+                                                                       {
+                                                                           "field":  "weeks",
+                                                                           "triggerAtDay":  [
+                                                                                                1,
+                                                                                                3,
+                                                                                                5
+                                                                                            ],
+                                                                           "triggerAtHour":  9
+                                                                       }
+                                                                   ]
+                                                  }
+                                     },
+                      "type":  "n8n-nodes-base.scheduleTrigger",
+                      "typeVersion":  1.3,
+                      "position":  [
+                                       0,
+                                       0
+                                   ],
+                      "id":  "77bfeb02-4593-4f80-9cec-604add7c40dd",
+                      "name":  "Schedule Trigger"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "4394deee-7f17-43d9-b7bd-cb9d5e98e655",
+                                                                                     "name":  "brand",
+                                                                                     "value":  "FinEdge Mumbai",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "462ea863-24bc-45c6-bdcd-ca085d1895ce",
+                                                                                     "name":  "industry",
+                                                                                     "value":  "Fintech and Digital Banking",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "fb1c5c78-8080-4b97-a974-cb9a608f94c6",
+                                                                                     "name":  "tone",
+                                                                                     "value":  "Professional, informative and engaging",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "847a7bf8-0597-47eb-a8df-80ba1c13c4ec",
+                                                                                     "name":  "audience",
+                                                                                     "value":  "Banking professionals, fintech leaders and customers",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "b84857ce-6268-4b1b-b5ad-1e8cf6838b46",
+                                                                                     "name":  "context",
+                                                                                     "value":  "Emerging AI technologies and innovation in digital banking",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "204f08a5-5605-42c1-b719-d9b0e4658a5a",
+                                                                                     "name":  "min_confidence",
+                                                                                     "value":  "0.85",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "2149c6f7-5d94-4421-ba52-5391b7032ca8",
+                                                                                     "name":  "dry_run",
+                                                                                     "value":  "true",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.5,
+                      "position":  [
+                                       224,
+                                       0
+                                   ],
+                      "id":  "120ce1eb-8fcf-4617-8e33-afc97ac6f6df",
+                      "name":  "Brand Config"
+                  }
+              ],
+    "connections":  {
+                        "Schedule Trigger":  {
+                                                 "main":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "Brand Config",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  }
+                                                              ]
+                                                          ]
+                                             }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate",
+                     "availableInMCP":  false
+                 },
+    "nodeGroups":  [
+
+                   ],
+    "activeVersionId":  null,
+    "versionCounter":  42,
+    "triggerCount":  0,
+    "sourceWorkflowId":  null,
+    "tags":  [
+
+             ],
+    "versionMetadata":  {
+                            "name":  null,
+                            "description":  null
+                        }
+}

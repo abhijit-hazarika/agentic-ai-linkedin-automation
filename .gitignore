@@ -1,0 +1,33 @@
+.env
+.venv/
+__pycache__/
+*.pyc# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.ppk
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# n8n private data
+.n8n/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Logs and archives
+*.log
+*.zip
+*.tar.gz
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

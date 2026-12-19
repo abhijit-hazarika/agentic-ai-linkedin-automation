@@ -1,0 +1,784 @@
+﻿{
+    "updatedAt":  "2026-12-04T20:19:40.978Z",
+    "createdAt":  "2026-12-04T18:07:45.866Z",
+    "name":  "FinEdge LinkedIn Content Automation",
+    "description":  null,
+    "active":  false,
+    "isArchived":  false,
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "rule":  {
+                                                      "interval":  [
+                                                                       {
+                                                                           "field":  "weeks",
+                                                                           "triggerAtDay":  [
+                                                                                                1,
+                                                                                                3,
+                                                                                                5
+                                                                                            ],
+                                                                           "triggerAtHour":  9
+                                                                       }
+                                                                   ]
+                                                  }
+                                     },
+                      "type":  "n8n-nodes-base.scheduleTrigger",
+                      "typeVersion":  1.3,
+                      "position":  [
+                                       -528,
+                                       -272
+                                   ],
+                      "id":  "70984218-31f8-49ab-ba03-2e10b8db9b45",
+                      "name":  "Schedule Trigger"
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "raw",
+                                         "jsonOutput":  "\n{\n  \"brand\": \"FinEdge Mumbai\",\n  \"industry\": \"Fintech and Digital Banking\",\n  \"tone\": \"Professional, informative and engaging\",\n  \"audience\": \"Banking professionals, fintech leaders and customers\",\n  \"context\": \"How Agentic AI is transforming digital banking and customer experience\",\n  \"min_confidence\": 0.85,\n  \"dry_run\": true\n}\n",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.5,
+                      "position":  [
+                                       -384,
+                                       -272
+                                   ],
+                      "id":  "fda815c7-a864-4235-b637-498db19f4a3e",
+                      "name":  "Brand Config"
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "http://127.0.0.1:8000/linkedin",
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "=\n{{ JSON.stringify({\n  brand: $json.brand,\n  industry: $json.industry,\n  tone: $json.tone,\n  audience: $json.audience,\n  context: $json.context\n}) }}\n",
+                                         "options":  {
+                                                         "timeout":  180000
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.5,
+                      "position":  [
+                                       -240,
+                                       -272
+                                   ],
+                      "id":  "b8174602-3a9f-45af-911e-68567475b348",
+                      "name":  "AutoGen Microservice",
+                      "retryOnFail":  true,
+                      "waitBetweenTries":  5000,
+                      "onError":  "continueErrorOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "0f37a563-ade9-4eb1-acc7-43ce8a3af971",
+                                                                                     "name":  "brand",
+                                                                                     "value":  "={{ $json.brand }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "f4cc33e2-668d-450a-a800-fac13f2728b1",
+                                                                                     "name":  "draft",
+                                                                                     "value":  "={{ $json.draft }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "ff561c93-a228-4e5c-87c4-1654d0163a57",
+                                                                                     "name":  "final_post",
+                                                                                     "value":  "={{ $json.draft + \u0027\\n\\n\u0027 + $json.hashtags.join(\u0027 \u0027) }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "8a46e197-543b-4894-95ba-1435e1847d90",
+                                                                                     "name":  "confidence",
+                                                                                     "value":  "={{ $json.confidence }}",
+                                                                                     "type":  "number"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "bd64698d-6257-4786-bce9-fb633c9c1c6f",
+                                                                                     "name":  "min_confidence",
+                                                                                     "value":  "={{ $(\u0027Brand Config\u0027).item.json.min_confidence }}",
+                                                                                     "type":  "number"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "bfb6e0f0-7626-4b82-a0ca-808dc4e93a22",
+                                                                                     "name":  "dry_run",
+                                                                                     "value":  "={{ $(\u0027Brand Config\u0027).item.json.dry_run }}",
+                                                                                     "type":  "boolean"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "1281ceec-4fba-4971-8c40-a4bf7f76cb5f",
+                                                                                     "name":  "timestamp",
+                                                                                     "value":  "=\n{{ $now.setZone(\u0027Asia/Kolkata\u0027).toISO() }}\n",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.5,
+                      "position":  [
+                                       -512,
+                                       -80
+                                   ],
+                      "id":  "461b1e19-035e-4421-a302-c718f0edf501",
+                      "name":  "Compose Final"
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  3
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "b22283fe-9275-4c57-8695-907993c09bde",
+                                                                                   "leftValue":  "={{ $json.confidence }}",
+                                                                                   "rightValue":  "={{ $json.min_confidence }}",
+                                                                                   "operator":  {
+                                                                                                    "type":  "number",
+                                                                                                    "operation":  "gte"
+                                                                                                }
+                                                                               },
+                                                                               {
+                                                                                   "id":  "e53bd7c8-5eac-4d69-88f9-40bc0483ec33",
+                                                                                   "leftValue":  "={{ $json.dry_run }}",
+                                                                                   "rightValue":  "",
+                                                                                   "operator":  {
+                                                                                                    "type":  "boolean",
+                                                                                                    "operation":  "false",
+                                                                                                    "singleValue":  true
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.3,
+                      "position":  [
+                                       -368,
+                                       -80
+                                   ],
+                      "id":  "098cf0eb-eaa4-41cb-ba81-f4dd8c899b8a",
+                      "name":  "Approval Gate"
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "https://hooks.slack.com/services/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",
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "=\n{{ JSON.stringify({\n  text:\n    \"*AI-Generated LinkedIn Post - Review Required*\" +\n    \"\\n\\n*Brand:* \" + $json.brand +\n    \"\\n*Confidence:* \" + ($json.confidence * 100).toFixed(0) + \"%\" +\n    \"\\n*Dry Run:* \" + $json.dry_run +\n    \"\\n*Generated At:* \" + $json.timestamp +\n    \"\\n\\n*Proposed LinkedIn Post:*\\n\\n\" +\n    $json.final_post +\n    \"\\n\\nPlease review before publishing.\"\n}) }}\n",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.5,
+                      "position":  [
+                                       -16,
+                                       48
+                                   ],
+                      "id":  "3e2d3ecb-7980-4693-8b8d-a0af465fde38",
+                      "name":  "Slack Review"
+                  },
+                  {
+                      "parameters":  {
+                                         "person":  "2GJ67ATJow",
+                                         "text":  "={{ $json.final_post }}",
+                                         "additionalFields":  {
+
+                                                              }
+                                     },
+                      "type":  "n8n-nodes-base.linkedIn",
+                      "typeVersion":  1,
+                      "position":  [
+                                       0,
+                                       -144
+                                   ],
+                      "id":  "7e5bad09-e517-410f-beba-73676a25430f",
+                      "name":  "LinkedIn Publishing"
+                  },
+                  {
+                      "parameters":  {
+                                         "dataTableId":  {
+                                                             "__rl":  true,
+                                                             "value":  "Gg2ylXDQUuKOSZc2",
+                                                             "mode":  "list",
+                                                             "cachedResultName":  "linkedin_execution_logs",
+                                                             "cachedResultUrl":  "/projects/UdVR0uPWfigpKGV9/datatables/Gg2ylXDQUuKOSZc2"
+                                                         },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "dry_run":  "={{ $(\u0027Compose Final\u0027).item.json.dry_run }}",
+                                                                       "timestamp":  "={{ $(\u0027Compose Final\u0027).item.json.timestamp }}",
+                                                                       "brand":  "={{ $(\u0027Compose Final\u0027).item.json.brand }}",
+                                                                       "draft":  "={{ $(\u0027Compose Final\u0027).item.json.draft }}",
+                                                                       "final_post":  "={{ $(\u0027Compose Final\u0027).item.json.final_post }}",
+                                                                       "confidence":  "={{ $(\u0027Compose Final\u0027).item.json.confidence }}",
+                                                                       "min_confidence":  "={{ $(\u0027Compose Final\u0027).item.json.min_confidence }}",
+                                                                       "status":  "REVIEW_REQUIRED",
+                                                                       "execution_id":  "={{ $execution.id }}"
+                                                                   },
+                                                         "matchingColumns":  [
+
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "timestamp",
+                                                                            "displayName":  "timestamp",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "brand",
+                                                                            "displayName":  "brand",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "draft",
+                                                                            "displayName":  "draft",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "final_post",
+                                                                            "displayName":  "final_post",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "confidence",
+                                                                            "displayName":  "confidence",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "number",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "min_confidence",
+                                                                            "displayName":  "min_confidence",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "number",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "dry_run",
+                                                                            "displayName":  "dry_run",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "boolean",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "status",
+                                                                            "displayName":  "status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "execution_id",
+                                                                            "displayName":  "execution_id",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.dataTable",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       -304,
+                                       96
+                                   ],
+                      "id":  "975a0735-cdd9-4c5a-b265-ae7a5aa28302",
+                      "name":  "Log Slack Review"
+                  },
+                  {
+                      "parameters":  {
+                                         "dataTableId":  {
+                                                             "__rl":  true,
+                                                             "value":  "Gg2ylXDQUuKOSZc2",
+                                                             "mode":  "list",
+                                                             "cachedResultName":  "linkedin_execution_logs",
+                                                             "cachedResultUrl":  "/projects/UdVR0uPWfigpKGV9/datatables/Gg2ylXDQUuKOSZc2"
+                                                         },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "dry_run":  "={{ $(\u0027Compose Final\u0027).item.json.dry_run }}",
+                                                                       "timestamp":  "={{ $(\u0027Compose Final\u0027).item.json.timestamp }}",
+                                                                       "brand":  "={{ $(\u0027Compose Final\u0027).item.json.brand }}",
+                                                                       "draft":  "={{ $(\u0027Compose Final\u0027).item.json.draft }}",
+                                                                       "final_post":  "={{ $(\u0027Compose Final\u0027).item.json.final_post }}",
+                                                                       "confidence":  "={{ $(\u0027Compose Final\u0027).item.json.confidence }}",
+                                                                       "min_confidence":  "={{ $(\u0027Compose Final\u0027).item.json.min_confidence }}",
+                                                                       "status":  "PUBLISHED",
+                                                                       "execution_id":  "={{ $execution.id }}"
+                                                                   },
+                                                         "matchingColumns":  [
+
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "timestamp",
+                                                                            "displayName":  "timestamp",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "brand",
+                                                                            "displayName":  "brand",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "draft",
+                                                                            "displayName":  "draft",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "final_post",
+                                                                            "displayName":  "final_post",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "confidence",
+                                                                            "displayName":  "confidence",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "number",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "min_confidence",
+                                                                            "displayName":  "min_confidence",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "number",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "dry_run",
+                                                                            "displayName":  "dry_run",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "boolean",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "status",
+                                                                            "displayName":  "status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "execution_id",
+                                                                            "displayName":  "execution_id",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.dataTable",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       224,
+                                       -144
+                                   ],
+                      "id":  "e643433f-3365-40c2-bfbf-2f1beff3573f",
+                      "name":  "Log LinkedIn Post"
+                  },
+                  {
+                      "parameters":  {
+                                         "dataTableId":  {
+                                                             "__rl":  true,
+                                                             "value":  "Gg2ylXDQUuKOSZc2",
+                                                             "mode":  "list",
+                                                             "cachedResultName":  "linkedin_execution_logs",
+                                                             "cachedResultUrl":  "/projects/UdVR0uPWfigpKGV9/datatables/Gg2ylXDQUuKOSZc2"
+                                                         },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "dry_run":  "={{ $(\u0027Brand Config\u0027).first().json.dry_run }}",
+                                                                       "timestamp":  "={{ $now.toISO() }}",
+                                                                       "brand":  "={{ $(\u0027Brand Config\u0027).first().json.brand }}",
+                                                                       "draft":  "=",
+                                                                       "min_confidence":  "={{ Number($(\u0027Brand Config\u0027).first().json.min_confidence) }}",
+                                                                       "status":  "FAILED",
+                                                                       "execution_id":  "={{ String($execution.id) }}",
+                                                                       "failed_node":  "AutoGen Microservice",
+                                                                       "error_message":  "={{ $json.error?.message || JSON.stringify($json.error || $json) }}",
+                                                                       "confidence":  0
+                                                                   },
+                                                         "matchingColumns":  [
+
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "timestamp",
+                                                                            "displayName":  "timestamp",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "brand",
+                                                                            "displayName":  "brand",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "draft",
+                                                                            "displayName":  "draft",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "final_post",
+                                                                            "displayName":  "final_post",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "confidence",
+                                                                            "displayName":  "confidence",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "number",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "min_confidence",
+                                                                            "displayName":  "min_confidence",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "number",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "dry_run",
+                                                                            "displayName":  "dry_run",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "boolean",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "status",
+                                                                            "displayName":  "status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "execution_id",
+                                                                            "displayName":  "execution_id",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "error_message",
+                                                                            "displayName":  "error_message",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "failed_node",
+                                                                            "displayName":  "failed_node",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.dataTable",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       16,
+                                       -288
+                                   ],
+                      "id":  "fec7ab59-554c-4eea-92df-98e5c020b91e",
+                      "name":  "Log Failure"
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "https://hooks.slack.com/services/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",
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "=\n{{ JSON.stringify({\n  text: \"*LinkedIn Content Automation - Execution Failed*\\n\\n\" +\n    \"*Brand:* \" + $json.brand + \"\\n\" +\n    \"*Status:* FAILED\\n\" +\n    \"*Failed Node:* \" + $json.failed_node + \"\\n\" +\n    \"*Execution ID:* \" + $json.execution_id + \"\\n\" +\n    \"*Timestamp:* \" + $json.timestamp + \"\\n\" +\n    \"*Error:* \" + $json.error_message + \"\\n\\n\" +\n    \"Please investigate the microservice logs before retrying.\"\n}) }}\n",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.5,
+                      "position":  [
+                                       192,
+                                       -288
+                                   ],
+                      "id":  "691bfe88-dbd4-4ba8-9f76-75b5a5bc3485",
+                      "name":  "Slack Error Alert"
+                  }
+              ],
+    "connections":  {
+                        "Schedule Trigger":  {
+                                                 "main":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "Brand Config",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  }
+                                                              ]
+                                                          ]
+                                             },
+                        "Brand Config":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "AutoGen Microservice",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         },
+                        "AutoGen Microservice":  {
+                                                     "main":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "Compose Final",
+                                                                          "type":  "main",
+                                                                          "index":  0
+                                                                      }
+                                                                  ],
+                                                                  [
+                                                                      {
+                                                                          "node":  "Log Failure",
+                                                                          "type":  "main",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                                 },
+                        "Compose Final":  {
+                                              "main":  [
+                                                           [
+                                                               {
+                                                                   "node":  "Approval Gate",
+                                                                   "type":  "main",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                          },
+                        "Approval Gate":  {
+                                              "main":  [
+                                                           [
+                                                               {
+                                                                   "node":  "LinkedIn Publishing",
+                                                                   "type":  "main",
+                                                                   "index":  0
+                                                               }
+                                                           ],
+                                                           [
+                                                               {
+                                                                   "node":  "Slack Review",
+                                                                   "type":  "main",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                          },
+                        "LinkedIn Publishing":  {
+                                                    "main":  [
+                                                                 [
+                                                                     {
+                                                                         "node":  "Log LinkedIn Post",
+                                                                         "type":  "main",
+                                                                         "index":  0
+                                                                     }
+                                                                 ]
+                                                             ]
+                                                },
+                        "Slack Review":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "Log Slack Review",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         },
+                        "Log Failure":  {
+                                            "main":  [
+                                                         [
+                                                             {
+                                                                 "node":  "Slack Error Alert",
+                                                                 "type":  "main",
+                                                                 "index":  0
+                                                             }
+                                                         ]
+                                                     ]
+                                        }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate",
+                     "availableInMCP":  false,
+                     "timeSavedMode":  "fixed",
+                     "timezone":  "Asia/Kolkata",
+                     "callerPolicy":  "workflowsFromSameOwner"
+                 },
+    "nodeGroups":  [
+
+                   ],
+    "activeVersionId":  null,
+    "versionCounter":  189,
+    "triggerCount":  0,
+    "sourceWorkflowId":  null,
+    "tags":  [
+
+             ],
+    "versionMetadata":  {
+                            "name":  null,
+                            "description":  null
+                        }
+}
